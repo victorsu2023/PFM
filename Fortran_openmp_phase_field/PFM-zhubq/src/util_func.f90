@@ -17,9 +17,15 @@ Contains
       Subroutine T_PROFILE ()
 !
          Real Lowertemp, Uppertemp, Lowertime, Uppertime
-         Integer :: I = 0
+         Integer, Save :: I = 0
 !
-         If (Time >= T_path(1, I+1)) I = I + 1
+         do while (I < Ubound(T_path,2)-1)
+            if (Time >= T_path(1, I+1)) then
+               I = I + 1
+            else
+               exit
+            end if
+         end do
 !
          Lowertemp = T_path (2, I)
          Uppertemp = T_path (2, I+1)
